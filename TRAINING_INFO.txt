@@ -1,0 +1,32 @@
+TRAINING STATUS INFORMATION
+============================
+
+If the training appears "stuck" at "Training SVM classifier...":
+
+1. IT IS PROBABLY STILL RUNNING! Training can take 5-20 minutes depending on:
+   - Number of samples (currently set to 200 per class = 400 total)
+   - Feature dimensions (142,884 features per image)
+   - Your computer's CPU speed
+
+2. The script uses:
+   - Linear SVM kernel (faster than RBF)
+   - verbose=True (should show some progress output)
+
+3. To make it faster for testing:
+   - Reduce MAX_SAMPLES in svm_cats_dogs.py (line 284)
+   - Current: 200 per class (about 2-5 minutes)
+   - For quick test: Try 100 per class (about 1-2 minutes)
+
+4. If it's been stuck for more than 30 minutes:
+   - Press Ctrl+C to stop
+   - Reduce MAX_SAMPLES to 100 or 50
+   - Run again
+
+5. The training WILL complete - it just takes time with large feature sets!
+
+Current settings:
+- Samples: 200 per class (400 total training samples)
+- Kernel: Linear (fast)
+- Features: 142,884 per image (from HOG)
+- Expected time: 2-5 minutes on most computers
+
